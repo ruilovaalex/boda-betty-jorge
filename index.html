@@ -25,7 +25,9 @@
 <meta name="theme-color" content="#f6efe1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ramo.webp" type="image/webp">
+<link rel="preload" as="image" href="img/portada.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#fdfaf3;
@@ -64,7 +66,6 @@ a{color:inherit}
 .gold-text{
   background:var(--gold-grad);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  animation:shimmer 7s linear infinite;
 }
 @keyframes shimmer{to{background-position:-220% 0}}
 .eyebrow{font-family:var(--caps);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
@@ -110,8 +111,8 @@ a{color:inherit}
 .env-front .fl{background:linear-gradient(100deg,#ebe1cb,#e3d6ba);clip-path:polygon(0 0,52% 56%,0 100%)}
 .env-front .fr{background:linear-gradient(260deg,#ebe1cb,#e3d6ba);clip-path:polygon(100% 0,48% 56%,100% 100%)}
 .env-front .fb{background:linear-gradient(0deg,#e8dcc1,#efe6d2);clip-path:polygon(0 100%,50% 46%,100% 100%)}
-.env-flowers{position:absolute;left:-14px;bottom:-14px;width:44%;z-index:3;pointer-events:none;overflow:visible}
-.env-flowers.r{left:auto;right:-14px}
+.env-flowers{position:absolute;left:-14px;bottom:-14px;width:44%;z-index:3;pointer-events:none;transform:scaleY(-1)}
+.env-flowers.r{left:auto;right:-14px;transform:scale(-1,-1)}
 #intro.s3 .env-flowers{z-index:4}
 .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;transition:transform 1s cubic-bezier(.4,.1,.3,1);filter:drop-shadow(0 2px 2px rgba(80,56,16,.22))}
 .env-flap::before{content:"";position:absolute;inset:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#f1e9d7,#e2d4b6);clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -147,7 +148,10 @@ a{color:inherit}
    FLORES DE ESQUINA
    ================================================= */
 .corner{position:absolute;width:min(56vw,360px);pointer-events:none;z-index:1}
-.corner svg{width:100%;height:auto;display:block;overflow:visible}
+.corner img{width:100%;height:auto;display:block}
+.corner.tr img{transform:scaleX(-1)}
+.corner.bl img{transform:scaleY(-1)}
+.corner.br img{transform:scale(-1,-1)}
 .corner.tl{top:-6px;left:-6px;--o:0 0}
 .corner.tr{top:-6px;right:-6px;--o:100% 0}
 .corner.bl{bottom:-6px;left:-6px;--o:0 100%}
@@ -174,7 +178,7 @@ a{color:inherit}
 @keyframes archIn{to{opacity:1;transform:none}}
 .arch-wrap::before{content:"";position:absolute;inset:-11px;border-radius:999px 999px 26px 26px;border:1px solid rgba(184,145,47,.6)}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;border:2px solid #d4b264;box-shadow:0 24px 50px -22px rgba(60,48,20,.55)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kenburns 22s ease-in-out infinite alternate}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
 .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,240,0) 55%,rgba(253,250,243,.55) 100%)}
 @keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.13) translateY(-2%)}}
 .names{font-family:var(--script);font-weight:400;font-size:clamp(3.3rem,14.5vw,6.2rem);line-height:1.15;margin-top:-.38em;padding:0 .3em;white-space:nowrap;
@@ -196,7 +200,7 @@ a{color:inherit}
 /* =================================================
    SECCIONES
    ================================================= */
-.section{position:relative;padding:90px 24px;text-align:center;overflow:hidden}
+.section{position:relative;padding:90px 24px;text-align:center;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 900px}
 .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto}
 .section.tint{background:linear-gradient(180deg,rgba(138,166,120,0),rgba(138,166,120,.09) 18%,rgba(138,166,120,.09) 82%,rgba(138,166,120,0))}
 
@@ -246,7 +250,7 @@ a{color:inherit}
 /* itinerario */
 .timeline{position:relative;margin-top:44px;display:grid;gap:34px}
 .timeline::before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:1px;background:linear-gradient(transparent,rgba(184,145,47,.6) 12%,rgba(184,145,47,.6) 88%,transparent);transform:translateX(-50%)}
-.event{position:relative;z-index:1;background:rgba(255,253,248,.93);border:1px solid rgba(184,145,47,.4);border-radius:26px;padding:56px 22px 30px;box-shadow:0 26px 50px -34px rgba(60,48,20,.7);backdrop-filter:blur(2px)}
+.event{position:relative;z-index:1;background:rgba(255,253,248,.93);border:1px solid rgba(184,145,47,.4);border-radius:26px;padding:56px 22px 30px;box-shadow:0 26px 50px -34px rgba(60,48,20,.7)}
 .event .icon{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);border:1.5px solid #d4b264;box-shadow:0 0 0 6px var(--ivory),0 0 0 7px rgba(184,145,47,.35)}
 .event .icon svg{width:38px;height:38px;fill:none;stroke:var(--gold-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .event h3{font-family:var(--script);font-weight:400;font-size:clamp(2.1rem,8.6vw,2.7rem);line-height:1.1;color:var(--green)}
@@ -330,146 +334,6 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
     <linearGradient id="gGoldH" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#b8912f" stop-opacity="0"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#b8912f" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="gPetal" cx="50%" cy="100%" r="100%">
-      <stop offset="0" stop-color="#efe2c4"/><stop offset=".35" stop-color="#fbf6ea"/><stop offset="1" stop-color="#ffffff"/>
-    </radialGradient>
-    <radialGradient id="gCenter" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#fbe7a6"/><stop offset=".6" stop-color="#d7aa45"/><stop offset="1" stop-color="#a47b24"/>
-    </radialGradient>
-    <linearGradient id="gLeafA" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4f7a45"/><stop offset="1" stop-color="#a8c58c"/>
-    </linearGradient>
-    <linearGradient id="gLeafB" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#355e37"/><stop offset="1" stop-color="#7ea366"/>
-    </linearGradient>
-    <linearGradient id="gLeafC" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7d9f68"/><stop offset="1" stop-color="#d1e0b8"/>
-    </linearGradient>
-    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.2"/>
-    </filter>
-
-    <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#cdbb8e" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#cdbb8e" stop-opacity=".2"/>
-    </linearGradient>
-    <radialGradient id="gPetalBack" cx="50%" cy="100%" r="100%">
-      <stop offset="0" stop-color="#e4dcbc"/><stop offset=".5" stop-color="#f6f0e0"/><stop offset="1" stop-color="#fdfaf2"/>
-    </radialGradient>
-    <radialGradient id="gDisc" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#eef0c4"/><stop offset=".6" stop-color="#c8cf82"/><stop offset="1" stop-color="#9aa85a"/>
-    </radialGradient>
-    <linearGradient id="gEuca" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8fae94"/><stop offset="1" stop-color="#c3d6c0"/>
-    </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#6b5a2a" flood-opacity=".22"/>
-    </filter>
-
-    <path id="petalShape" d="M0 0C-13-5-24-26-16-42C-12-50-4-50 0-45C4-50 12-50 16-42C24-26 13-5 0 0Z"/>
-    <g id="petal">
-      <use href="#petalShape" fill="url(#gPetal)" stroke="#d6c7a2" stroke-width=".7"/>
-      <use href="#petalShape" fill="url(#gShade)"/>
-      <g fill="none" stroke="#dccdaa" stroke-width=".5" stroke-linecap="round" opacity=".8">
-        <path d="M0-5C-1-18-1-30 0-41"/><path d="M-1-7C-6-18-9-28-10-37"/><path d="M1-7C6-18 9-28 10-37"/>
-      </g>
-    </g>
-    <g id="petalBack">
-      <use href="#petalShape" fill="url(#gPetalBack)" stroke="#d3c39c" stroke-width=".6"/>
-    </g>
-    <g id="stamen" stroke="#b88c2c" stroke-width=".7" fill="#c99a2e"><path d="M0-6V-14"/><circle cy="-15" r="1.4" stroke="none"/></g>
-    <g id="flower">
-      <use href="#petalBack" transform="rotate(36) scale(.88)"/><use href="#petalBack" transform="rotate(108) scale(.88)"/>
-      <use href="#petalBack" transform="rotate(180) scale(.88)"/><use href="#petalBack" transform="rotate(252) scale(.88)"/>
-      <use href="#petalBack" transform="rotate(324) scale(.88)"/>
-      <use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(72)"/>
-      <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/>
-      <use href="#petal" transform="rotate(288)"/>
-      <circle r="11" fill="#efe6c8" opacity=".55"/>
-      <use href="#stamen"/><use href="#stamen" transform="rotate(30)"/><use href="#stamen" transform="rotate(60)"/>
-      <use href="#stamen" transform="rotate(90)"/><use href="#stamen" transform="rotate(120)"/><use href="#stamen" transform="rotate(150)"/>
-      <use href="#stamen" transform="rotate(180)"/><use href="#stamen" transform="rotate(210)"/><use href="#stamen" transform="rotate(240)"/>
-      <use href="#stamen" transform="rotate(270)"/><use href="#stamen" transform="rotate(300)"/><use href="#stamen" transform="rotate(330)"/>
-      <use href="#stamen" transform="rotate(15) scale(.75)"/><use href="#stamen" transform="rotate(105) scale(.75)"/>
-      <use href="#stamen" transform="rotate(195) scale(.75)"/><use href="#stamen" transform="rotate(285) scale(.75)"/>
-      <circle r="6.5" fill="url(#gDisc)"/>
-      <circle r="6.5" fill="none" stroke="#8d9a4c" stroke-width=".5" opacity=".6"/>
-    </g>
-    <!-- flor de perfil -->
-    <g id="bloom">
-      <path d="M0 0C-12-4-18-18-12-30C-8-24-4-22 0-24C4-22 8-24 12-30C18-18 12-4 0 0Z" fill="url(#gPetal)" stroke="#d6c7a2" stroke-width=".7"/>
-      <path d="M0-2C-6-8-7-18-3-27C-1-21 1-21 3-27C7-18 6-8 0-2Z" fill="#fffdf6" stroke="#ddcfae" stroke-width=".5"/>
-      <path d="M0 0C-4 3-8 4-12 3C-8 7-3 8 0 6C3 8 8 7 12 3C8 4 4 3 0 0Z" fill="#7d9c66"/>
-    </g>
-    <g id="leafVeins" fill="none" stroke="#f1f5e6" stroke-linecap="round" stroke-width=".55" stroke-opacity=".55">
-      <path d="M3 0C18 -.5 34-.5 50 0"/><path d="M14 0L21-6M24 0L31-7M34 0L40-6M14 0L21 6M24 0L31 7M34 0L40 6"/>
-    </g>
-    <path id="leafShape" d="M0 0C10-12 32-15 54 0C32 15 10 12 0 0Z"/>
-    <g id="leafA"><use href="#leafShape" fill="url(#gLeafA)" stroke="#4a7040" stroke-opacity=".35" stroke-width=".6" opacity=".93"/><use href="#leafVeins"/></g>
-    <g id="leafB"><use href="#leafShape" fill="url(#gLeafB)" stroke="#2c4f2e" stroke-opacity=".35" stroke-width=".6" opacity=".9"/><use href="#leafVeins"/></g>
-    <g id="leafC"><use href="#leafShape" fill="url(#gLeafC)" stroke="#6f9160" stroke-opacity=".3" stroke-width=".6" opacity=".85" transform="scale(.8)"/></g>
-    <!-- rama de eucalipto -->
-    <g id="euca">
-      <path d="M0 0C30 4 60 2 92 -8" fill="none" stroke="#7f9b7f" stroke-width="1.1"/>
-      <g fill="url(#gEuca)" stroke="#6f8d72" stroke-width=".5" stroke-opacity=".5">
-        <ellipse cx="14" cy="-7" rx="7" ry="5.5" transform="rotate(-25 14 -7)"/><ellipse cx="18" cy="8" rx="7" ry="5.5" transform="rotate(25 18 8)"/>
-        <ellipse cx="36" cy="-5" rx="6.5" ry="5" transform="rotate(-25 36 -5)"/><ellipse cx="40" cy="9" rx="6.5" ry="5" transform="rotate(25 40 9)"/>
-        <ellipse cx="57" cy="-7" rx="5.5" ry="4.3" transform="rotate(-30 57 -7)"/><ellipse cx="61" cy="6" rx="5.5" ry="4.3" transform="rotate(20 61 6)"/>
-        <ellipse cx="77" cy="-11" rx="4.5" ry="3.6" transform="rotate(-35 77 -11)"/><ellipse cx="80" cy="-1" rx="4.5" ry="3.6" transform="rotate(15 80 -1)"/>
-        <ellipse cx="93" cy="-9" rx="3.4" ry="2.8"/>
-      </g>
-    </g>
-    <!-- florecitas pequeñas -->
-    <g id="gyp">
-      <g fill="none" stroke="#8ea57f" stroke-width=".6"><path d="M0 0L-10-18M0 0L4-22M0 0L14-14M-10-18L-16-26M-10-18L-6-28M4-22L1-31M4-22L10-30M14-14L22-20M14-14L20-8"/></g>
-      <g fill="#fffdf7" stroke="#d8caa6" stroke-width=".5">
-        <circle cx="-16" cy="-27" r="2.6"/><circle cx="-6" cy="-29" r="2.3"/><circle cx="1" cy="-32" r="2.6"/><circle cx="10" cy="-31" r="2.2"/>
-        <circle cx="23" cy="-21" r="2.5"/><circle cx="21" cy="-8" r="2.1"/><circle cx="-11" cy="-19" r="1.8"/><circle cx="15" cy="-15" r="1.7"/>
-      </g>
-      <g fill="#e0c06a"><circle cx="-16" cy="-27" r=".7"/><circle cx="1" cy="-32" r=".7"/><circle cx="23" cy="-21" r=".7"/><circle cx="10" cy="-31" r=".6"/></g>
-    </g>
-
-    <!-- ramo de esquina (origen en la esquina superior izquierda) -->
-    <g id="ramo">
-      <g fill="none" stroke="#6b8f58" stroke-linecap="round" opacity=".75">
-        <path d="M-6 24C70 32 150 62 296 44" stroke-width="1.6"/>
-        <path d="M24 -6C32 70 62 150 44 296" stroke-width="1.6"/>
-        <path d="M60 60C110 104 150 140 176 186" stroke-width="1.1"/>
-      </g>
-      <g filter="url(#wc)">
-        <use href="#euca" transform="translate(196 52) rotate(-8)"/>
-        <use href="#euca" transform="translate(52 196) rotate(98) scale(1 -1)"/>
-        <use href="#leafB" transform="translate(104 44) rotate(-22) scale(1.2)"/>
-        <use href="#leafA" transform="translate(140 58) rotate(20) scale(1.05)"/>
-        <use href="#leafA" transform="translate(178 46) rotate(-30) scale(.85)"/>
-        <use href="#leafC" transform="translate(232 44) rotate(16)"/>
-        <use href="#leafB" transform="translate(44 104) rotate(112) scale(1.2)"/>
-        <use href="#leafA" transform="translate(58 140) rotate(70) scale(1.05)"/>
-        <use href="#leafA" transform="translate(46 178) rotate(120) scale(.85)"/>
-        <use href="#leafC" transform="translate(44 232) rotate(74)"/>
-        <use href="#leafA" transform="translate(104 104) rotate(44) scale(1.1)"/>
-        <use href="#leafB" transform="translate(120 112) rotate(16) scale(.85)"/>
-        <use href="#leafC" transform="translate(112 120) rotate(76) scale(1.1)"/>
-        <use href="#leafB" transform="translate(26 26) rotate(-62) scale(.9)"/>
-        <use href="#leafB" transform="translate(26 26) rotate(152) scale(.9)"/>
-      </g>
-      <use href="#gyp" transform="translate(232 96) rotate(30) scale(1.35)"/>
-      <use href="#gyp" transform="translate(96 232) rotate(-120) scale(1.35 -1.35)"/>
-      <use href="#gyp" transform="translate(186 176) rotate(140) scale(1.1)"/>
-      <g filter="url(#soft)">
-        <use href="#bloom" transform="translate(150 28) rotate(70) scale(.9)"/>
-        <use href="#bloom" transform="translate(28 150) rotate(200) scale(.9)"/>
-        <use href="#flower" transform="translate(178 70) scale(.72) rotate(24)"/>
-        <use href="#flower" transform="translate(70 178) scale(.7) rotate(-10)"/>
-        <use href="#flower" transform="translate(140 138) scale(.5) rotate(40)"/>
-        <use href="#flower" transform="translate(78 76) scale(1.3) rotate(6)"/>
-      </g>
-      <g fill="url(#gGold)">
-        <circle cx="284" cy="32" r="2.4"/><circle cx="296" cy="46" r="1.8"/><circle cx="272" cy="60" r="1.4"/>
-        <circle cx="32" cy="284" r="2.4"/><circle cx="46" cy="296" r="1.8"/><circle cx="60" cy="272" r="1.4"/>
-        <circle cx="214" cy="214" r="2"/><circle cx="204" cy="226" r="1.4"/><circle cx="226" cy="204" r="1.3"/>
-      </g>
-    </g>
   </defs>
 </svg>
 
@@ -487,8 +351,8 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
         <div class="c-date">26 · 12 · 2026</div>
       </div>
       <div class="env-front"><i class="fl"></i><i class="fr"></i><i class="fb"></i></div>
-      <svg class="env-flowers" viewBox="0 0 320 320" aria-hidden="true"><g transform="translate(0 320) scale(1 -1)"><use href="#ramo"/></g></svg>
-      <svg class="env-flowers r" viewBox="0 0 320 320" aria-hidden="true"><g transform="translate(320 320) scale(-1 -1)"><use href="#ramo"/></g></svg>
+      <img class="env-flowers" src="img/ramo.webp" alt="" aria-hidden="true">
+      <img class="env-flowers r" src="img/ramo.webp" alt="" aria-hidden="true">
       <div class="env-flap"></div>
       <button class="seal" id="seal" aria-label="Abrir la invitación"><span class="gold-text">B&amp;J</span></button>
     </div>
@@ -501,10 +365,10 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
 <main>
   <!-- ====== PORTADA ====== -->
   <header class="hero" id="hero">
-    <div class="corner tl" style="--d:.1s"><svg viewBox="0 0 320 320"><use href="#ramo"/></svg></div>
-    <div class="corner tr" style="--d:.35s"><svg viewBox="0 0 320 320"><g transform="translate(320 0) scale(-1 1)"><use href="#ramo"/></g></svg></div>
-    <div class="corner bl" style="--d:.6s"><svg viewBox="0 0 320 320"><g transform="translate(0 320) scale(1 -1)"><use href="#ramo"/></g></svg></div>
-    <div class="corner br" style="--d:.85s"><svg viewBox="0 0 320 320"><g transform="translate(320 320) scale(-1 -1)"><use href="#ramo"/></g></svg></div>
+    <div class="corner tl" style="--d:.1s"><img src="img/ramo.webp" alt="" decoding="async"></div>
+    <div class="corner tr" style="--d:.35s"><img src="img/ramo.webp" alt="" decoding="async"></div>
+    <div class="corner bl" style="--d:.6s"><img src="img/ramo.webp" alt="" decoding="async"></div>
+    <div class="corner br" style="--d:.85s"><img src="img/ramo.webp" alt="" decoding="async"></div>
 
     <svg class="rings" viewBox="0 0 120 72" aria-hidden="true">
       <ellipse cx="46" cy="42" rx="25" ry="22" fill="none" stroke="url(#gGold)" stroke-width="6.5"/>
@@ -518,7 +382,7 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
     <p class="kicker">¡Nos casamos!</p>
 
     <div class="arch-wrap">
-      <div class="arch"><img src="fotos/portada.jpg" alt="Betty y Jorge mirándose con cariño"></div>
+      <div class="arch"><img src="img/portada.webp" alt="Betty y Jorge mirándose con cariño" fetchpriority="high" decoding="async"></div>
     </div>
     <h1 class="names gold-text">Betty <span class="amp">&amp;</span> Jorge</h1>
     <div class="hero-date"><span>Sábado</span><span class="sep"></span><b>26</b><span class="sep"></span><span>Dic · 2026</span></div>
@@ -534,7 +398,7 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
       <p class="eyebrow" data-reveal>Con amor</p>
       <svg class="divider" data-reveal viewBox="0 0 240 22"><line class="l1" x1="8" y1="11" x2="104" y2="11"/><path d="M120 18C111 12 108 6 112 3.5C115.5 1.5 118.5 3.5 120 6C121.5 3.5 124.5 1.5 128 3.5C132 6 129 12 120 18Z"/><line class="l2" x1="136" y1="11" x2="232" y2="11"/></svg>
       <p class="lead" data-reveal style="--d:.15s">Con la bendición de <em>Dios</em>, queremos compartir contigo la alegría de nuestra unión.</p>
-      <div class="round-photo" data-reveal="zoom" style="--d:.3s"><img src="fotos/juntos.jpg" alt="Betty y Jorge juntos" loading="lazy"></div>
+      <div class="round-photo" data-reveal="zoom" style="--d:.3s"><img src="img/juntos.webp" alt="Betty y Jorge juntos" loading="lazy"></div>
     </div>
   </section>
 
@@ -619,10 +483,10 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
       <p class="eyebrow" data-reveal>Momentos</p>
       <h2 class="script-title" data-reveal style="--d:.1s">Nuestro amor</h2>
       <div class="gallery" id="gallery">
-        <figure class="ph wide" style="--r:-1.2deg" data-reveal="zoom"><img src="fotos/juntos.jpg" alt="Betty y Jorge sonriendo juntos" loading="lazy"></figure>
-        <figure class="ph tall" style="--r:1.6deg" data-reveal="zoom"><img src="fotos/abrazo.jpg" alt="Betty y Jorge abrazados" loading="lazy"></figure>
-        <figure class="ph tall" style="--r:-1.4deg;--d:.12s" data-reveal="zoom"><img src="fotos/cuerpo.jpg" alt="Betty y Jorge tomados de la mano" loading="lazy"></figure>
-        <figure class="ph land" style="--r:.8deg" data-reveal="zoom"><img src="fotos/sonrisa.jpg" alt="Betty y Jorge felices" loading="lazy"></figure>
+        <figure class="ph wide" style="--r:-1.2deg" data-reveal="zoom"><img src="img/juntos.webp" alt="Betty y Jorge sonriendo juntos" loading="lazy"></figure>
+        <figure class="ph tall" style="--r:1.6deg" data-reveal="zoom"><img src="img/abrazo.webp" alt="Betty y Jorge abrazados" loading="lazy"></figure>
+        <figure class="ph tall" style="--r:-1.4deg;--d:.12s" data-reveal="zoom"><img src="img/cuerpo.webp" alt="Betty y Jorge tomados de la mano" loading="lazy"></figure>
+        <figure class="ph land" style="--r:.8deg" data-reveal="zoom"><img src="img/sonrisa.webp" alt="Betty y Jorge felices" loading="lazy"></figure>
       </div>
       <p class="gallery-note" data-reveal>Toca una foto para verla en grande</p>
     </div>
@@ -630,8 +494,8 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
 
   <!-- ====== CIERRE ====== -->
   <section class="section closing">
-    <div class="corner bl" data-reveal-corner style="--d:.2s"><svg viewBox="0 0 320 320"><g transform="translate(0 320) scale(1 -1)"><use href="#ramo"/></g></svg></div>
-    <div class="corner br" data-reveal-corner style="--d:.45s"><svg viewBox="0 0 320 320"><g transform="translate(320 320) scale(-1 -1)"><use href="#ramo"/></g></svg></div>
+    <div class="corner bl" data-reveal-corner style="--d:.2s"><img src="img/ramo.webp" alt="" decoding="async"></div>
+    <div class="corner br" data-reveal-corner style="--d:.45s"><img src="img/ramo.webp" alt="" decoding="async"></div>
     <div class="wrap">
       <svg class="divider" data-reveal viewBox="0 0 240 22"><line class="l1" x1="8" y1="11" x2="104" y2="11"/><path d="M120 18C111 12 108 6 112 3.5C115.5 1.5 118.5 3.5 120 6C121.5 3.5 124.5 1.5 128 3.5C132 6 129 12 120 18Z"/><line class="l2" x1="136" y1="11" x2="232" y2="11"/></svg>
       <p class="honor" data-reveal style="--d:.1s">¡Será un honor contar con tu presencia!</p>
@@ -665,7 +529,7 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
 <button class="music" id="musicBtn" aria-label="Música">
   <svg viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.1L9 8.4z"/></svg>
 </button>
-<audio id="music" src="musica.mp3" loop preload="none"></audio>
+<audio id="music" loop preload="none"></audio>
 
 <script>
 /* ===================== CONFIGURACIÓN =====================
@@ -674,13 +538,14 @@ const CONFIG = {
   fechaEvento: "2026-12-26T17:00:00-05:00",           // 5:00 p. m. hora de Ecuador
   mapaIglesia: "https://www.google.com/maps/place/Iglesia+San+Roque,+Av+Loja,+Cuenca/@-2.8994447,-79.0124435,17z/data=!4m6!3m5!1s0x91cd180c15412a37:0x44c5c39f83f10d1c!8m2!3d-2.8994134!4d-79.0124551!16s%2Fg%2F11b8td68d6",
   mapaSalon:   "https://maps.app.goo.gl/8CbzsYd3rN7LJe8i7",
-  whatsapp: "",   // ej. "593991234567" para mostrar el botón "Confirmar asistencia"
+  whatsapp: "",
+  cancion: "",    // opcional: nombre de un archivo de música, ej. "musica.mp3". Vacío = vals de caja musical   // ej. "593991234567" para mostrar el botón "Confirmar asistencia"
 };
 /* ======================================================== */
 
 const $ = s => document.querySelector(s);
 const fontsReady = () => document.documentElement.classList.add("fr");
-(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(fontsReady);
+(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve()).then(fontsReady);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- enlaces ---- */
@@ -734,15 +599,85 @@ function openInvite() {
 $("#seal").addEventListener("click", openInvite);
 $(".envelope").addEventListener("click", openInvite);
 
-/* ---- música opcional: coloca un archivo "musica.mp3" junto a index.html ---- */
+/* ---- música ----
+   Si CONFIG.cancion tiene un archivo (ej. "musica.mp3"), se reproduce ese archivo.
+   Si no, suena un vals original de caja musical generado en el navegador (no descarga nada). */
+const Music = (() => {
+  let ctx, master, playing = false, timer, nextT = 0, step = 0;
+  const BEAT = .66;                                   // segundos por tiempo (vals 3/4)
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // acordes: [bajo, arpegio]
+  const CH = {
+    C:[48,[55,60,64]], GB:[47,[55,59,62]], Am:[45,[57,60,64]], EmG:[43,[55,59,64]],
+    F:[41,[57,60,65]], CE:[40,[55,60,64]], Dm7:[38,[57,60,65]], G:[43,[55,59,62]]
+  };
+  // 16 compases: acorde + melodía [nota, tiempos]
+  const SONG = [
+    ["C",[[76,2],[79,1]]], ["GB",[[74,1.5],[76,.5],[74,1]]], ["Am",[[72,2],[76,1]]], ["EmG",[[71,3]]],
+    ["F",[[69,1],[72,1],[77,1]]], ["CE",[[76,1.5],[74,.5],[72,1]]], ["Dm7",[[74,1],[77,1],[81,1]]], ["G",[[79,2],[74,1]]],
+    ["C",[[79,1],[76,1],[84,1]]], ["GB",[[83,2],[79,1]]], ["Am",[[81,1.5],[79,.5],[76,1]]], ["EmG",[[79,3]]],
+    ["F",[[77,1],[81,1],[84,1]]], ["CE",[[79,1.5],[76,.5],[72,1]]], ["G",[[74,1],[79,1],[83,1]]], ["C",[[84,3]]]
+  ];
+  function reverb() {
+    const len = ctx.sampleRate * 2.8, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    const cv = ctx.createConvolver(); cv.buffer = buf; return cv;
+  }
+  function bell(m, t, vel, out) {       // timbre de caja musical
+    const f = hz(m), g = ctx.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2);
+    [[1, 1], [2, .28], [3.01, .07], [4.2, .03]].forEach(([k, a]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine"; o.frequency.value = f * k; og.gain.value = a;
+      o.connect(og).connect(g); o.start(t); o.stop(t + 2.3);
+    });
+    g.connect(out);
+  }
+  function soft(m, t, vel, dur, out) {  // bajo y arpegio suaves
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    o.type = "triangle"; o.frequency.value = hz(m); lp.type = "lowpass"; lp.frequency.value = 1400;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(lp).connect(g).connect(out); o.start(t); o.stop(t + dur + .05);
+  }
+  function scheduleBar(i, t0) {
+    const [ch, mel] = SONG[i % SONG.length], [bass, arp] = CH[ch];
+    soft(bass, t0, .16, BEAT * 3, master);
+    [[.5, 0], [1, 1], [1.5, 2], [2, 1], [2.5, 2]].forEach(([b, k]) => soft(arp[k], t0 + b * BEAT, .055, BEAT * 1.6, master));
+    let b = 0; mel.forEach(([n, d]) => { bell(n, t0 + b * BEAT, .11, master); b += d; });
+  }
+  function tick() {
+    while (nextT < ctx.currentTime + 1.2) { scheduleBar(step++, nextT); nextT += BEAT * 3; }
+  }
+  return {
+    start() {
+      if (CONFIG.cancion) {
+        audio.src = CONFIG.cancion; audio.volume = .55;
+        return audio.play().then(() => { playing = true; }).catch(() => {});
+      }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve();
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0;
+      const rv = reverb(), wet = ctx.createGain(); wet.gain.value = .32;
+      master.connect(ctx.destination); master.connect(rv).connect(wet).connect(ctx.destination);
+      master.gain.linearRampToValueAtTime(.8, ctx.currentTime + 2.5);
+      nextT = ctx.currentTime + .15; tick(); timer = setInterval(tick, 250); playing = true;
+      return ctx.resume();
+    },
+    toggle() {
+      if (CONFIG.cancion) { if (audio.paused) { audio.play(); playing = true; } else { audio.pause(); playing = false; } return playing; }
+      if (!ctx) return false;
+      if (playing) { ctx.suspend(); playing = false; } else { ctx.resume(); playing = true; }
+      return playing;
+    },
+    get playing() { return playing; }
+  };
+})();
 function playMusic() {
-  audio.volume = .55;
-  audio.play().then(() => { musicBtn.classList.add("show", "playing"); }).catch(() => {});
+  Music.start().then(() => { musicBtn.classList.add("show"); musicBtn.classList.toggle("playing", Music.playing); });
 }
-audio.addEventListener("error", () => musicBtn.classList.remove("show"));
-musicBtn.addEventListener("click", () => {
-  if (audio.paused) { audio.play(); musicBtn.classList.add("playing"); }
-  else { audio.pause(); musicBtn.classList.remove("playing"); }
+musicBtn.addEventListener("click", () => musicBtn.classList.toggle("playing", Music.toggle()));
+document.addEventListener("visibilitychange", () => {     // pausa si el invitado sale de la página
+  if (document.hidden && Music.playing) { Music.toggle(); musicBtn.dataset.auto = "1"; musicBtn.classList.remove("playing"); }
+  else if (!document.hidden && musicBtn.dataset.auto) { delete musicBtn.dataset.auto; musicBtn.classList.toggle("playing", Music.toggle()); }
 });
 
 /* ---- aparición al hacer scroll ---- */
@@ -806,40 +741,50 @@ function startPetals() {
   if (reduce) return;
   const c = $("#petals"), ctx = c.getContext("2d");
   let W, H, dpr;
-  const resize = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const resize = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   resize(); addEventListener("resize", resize);
-  const colors = ["#ffffff", "#fff7ea", "#fbeee6", "#f5e8cc", "#eef3e4"];
-  const N = W < 640 ? 16 : 28;
+  // pétalos pre-dibujados una sola vez (mucho más liviano que dibujar con sombra en cada cuadro)
+  const sprites = ["#ffffff", "#fff7ea", "#fbeee6", "#f5e8cc", "#eef3e4"].map(col => {
+    const s = 28, cv = document.createElement("canvas"); cv.width = cv.height = s * 2 + 8;
+    const g = cv.getContext("2d"); g.translate(cv.width / 2, cv.height / 2);
+    g.shadowColor = "rgba(120,96,40,.25)"; g.shadowBlur = 6;
+    g.beginPath(); g.moveTo(0, -s); g.bezierCurveTo(s * .9, -s * .6, s * .7, s * .7, 0, s); g.bezierCurveTo(-s * .7, s * .7, -s * .9, -s * .6, 0, -s);
+    g.fillStyle = col; g.fill(); g.shadowBlur = 0; g.strokeStyle = "rgba(200,170,110,.4)"; g.lineWidth = 1.2; g.stroke();
+    return cv;
+  });
+  const N = W < 640 ? 13 : 24;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const mk = (top) => ({
-    x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(-40, -10), s: rnd(6, 13), r: rnd(0, 6.28), vr: rnd(-.02, .02),
-    vy: rnd(.35, .9), sw: rnd(.4, 1.2), ph: rnd(0, 6.28), flip: rnd(0, 6.28), col: colors[Math.floor(rnd(0, colors.length))]
+    x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(-40, -10), s: rnd(6, 13) / 28, r: rnd(0, 6.28), vr: rnd(-.02, .02),
+    vy: rnd(.35, .9), sw: rnd(.4, 1.2), ph: rnd(0, 6.28), flip: rnd(0, 6.28), img: sprites[Math.floor(rnd(0, sprites.length))]
   });
   const petals = Array.from({length: N}, () => mk(true));
-  const sparks = Array.from({length: W < 640 ? 14 : 24}, () => ({x: rnd(0, W), y: rnd(0, H), r: rnd(.6, 1.8), ph: rnd(0, 6.28), sp: rnd(.01, .03)}));
-  (function frame() {
+  const sparks = Array.from({length: W < 640 ? 10 : 20}, () => ({x: rnd(0, W), y: rnd(0, H), r: rnd(.6, 1.8), ph: rnd(0, 6.28), sp: rnd(.01, .03)}));
+  let last = 0;
+  (function frame(t) {
+    requestAnimationFrame(frame);
+    if (t - last < 30) return;            // ~30 cuadros por segundo: suave y ahorra batería
+    const k = Math.min(3, (t - last) / 16.7 || 1); last = t;
     ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = .9;
     for (const p of petals) {
-      p.ph += .012; p.flip += .03; p.r += p.vr;
-      p.y += p.vy; p.x += Math.sin(p.ph) * p.sw * .6 + .15;
+      p.ph += .012 * k; p.flip += .03 * k; p.r += p.vr * k;
+      p.y += p.vy * k; p.x += (Math.sin(p.ph) * p.sw * .6 + .15) * k;
       if (p.y > H + 20 || p.x > W + 30) Object.assign(p, mk(false));
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.abs(Math.cos(p.flip)) * .7 + .3);
-      ctx.beginPath(); ctx.moveTo(0, -p.s);
-      ctx.bezierCurveTo(p.s * .9, -p.s * .6, p.s * .7, p.s * .7, 0, p.s);
-      ctx.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .6, 0, -p.s);
-      ctx.fillStyle = p.col; ctx.shadowColor = "rgba(120,96,40,.22)"; ctx.shadowBlur = 4; ctx.globalAlpha = .9; ctx.fill();
-      ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(200,170,110,.35)"; ctx.lineWidth = .6; ctx.stroke();
-      ctx.restore();
+      const sy = Math.abs(Math.cos(p.flip)) * .7 + .3, w = p.img.width;
+      ctx.setTransform(dpr * p.s * Math.cos(p.r), dpr * p.s * Math.sin(p.r), -dpr * p.s * sy * Math.sin(p.r), dpr * p.s * sy * Math.cos(p.r), dpr * p.x, dpr * p.y);
+      ctx.drawImage(p.img, -w / 2, -w / 2);
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#e3c26a";
     for (const s of sparks) {
-      s.ph += s.sp; const a = Math.max(0, Math.sin(s.ph));
-      ctx.globalAlpha = a * .8; ctx.fillStyle = "#e3c26a";
+      s.ph += s.sp * k; const a = Math.max(0, Math.sin(s.ph));
+      ctx.globalAlpha = a * .8;
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (0.6 + a * .6), 0, 6.28); ctx.fill();
       if (s.ph > 6.28) { s.ph = 0; s.x = rnd(0, W); s.y = rnd(0, H); }
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  })();
+  })(0);
 }
 </script>
 </body>
