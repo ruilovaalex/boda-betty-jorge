@@ -147,7 +147,8 @@ a{color:inherit}
 /* =================================================
    FLORES DE ESQUINA
    ================================================= */
-.corner{position:absolute;width:min(56vw,360px);pointer-events:none;z-index:1}
+.corner{position:absolute;width:min(50vw,330px);pointer-events:none;z-index:1}
+.corner.bl,.corner.br{width:min(40vw,270px)}
 .corner img{width:100%;height:auto;display:block}
 .corner.tr img{transform:scaleX(-1)}
 .corner.bl img{transform:scaleY(-1)}
@@ -164,8 +165,9 @@ a{color:inherit}
 /* =================================================
    PORTADA
    ================================================= */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px 96px;text-align:center;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px calc(min(40vw,270px) * .45 + 64px);text-align:center;overflow:hidden}
 .hero > *:not(.corner){position:relative;z-index:2}
+.hero > .scroll-hint{position:absolute;z-index:3}
 .rings{width:96px;height:58px;opacity:0;transform:translateY(-14px)}
 .play .rings{animation:fadeDown 1.2s ease .3s forwards}
 @keyframes fadeDown{to{opacity:1;transform:none}}
@@ -173,7 +175,7 @@ a{color:inherit}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 .hero .kicker{font-family:var(--caps);font-weight:500;font-size:clamp(1.3rem,5.6vw,1.75rem);letter-spacing:.14em;margin:12px 0 22px;opacity:0}
 .play .kicker{animation:fadeUp 1.2s ease .6s forwards}
-.arch-wrap{position:relative;width:min(70vw,330px);opacity:0;transform:scale(.94)}
+.arch-wrap{position:relative;width:min(70vw,330px,36svh);opacity:0;transform:scale(.94)}
 .play .arch-wrap{animation:archIn 1.6s cubic-bezier(.2,.8,.2,1) .8s forwards}
 @keyframes archIn{to{opacity:1;transform:none}}
 .arch-wrap::before{content:"";position:absolute;inset:-11px;border-radius:999px 999px 26px 26px;border:1px solid rgba(184,145,47,.6)}
@@ -191,7 +193,7 @@ a{color:inherit}
 .hero-date b{font-weight:600;font-size:1.9em;letter-spacing:.04em;color:var(--gold-deep)}
 .hero-date .sep{width:1px;height:34px;background:linear-gradient(transparent,var(--gold),transparent)}
 .play .hero-date{animation:fadeUp 1.2s ease 3.4s forwards}
-.scroll-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-family:var(--caps);font-size:.62rem;letter-spacing:.3em;color:var(--green-soft);opacity:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--caps);font-size:.62rem;letter-spacing:.3em;color:var(--green-soft);opacity:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px 6px 19px;border-radius:999px;background:rgba(253,250,243,.88);box-shadow:0 6px 18px -10px rgba(60,48,20,.45);white-space:nowrap}
 .play .scroll-hint{animation:fadeIn 1s ease 4.2s forwards}
 .scroll-hint svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -248,7 +250,7 @@ a{color:inherit}
 .cd-done{font-family:var(--script);font-size:2.4rem;color:var(--gold-deep)}
 
 /* itinerario */
-.timeline{position:relative;margin-top:44px;display:grid;gap:34px}
+.timeline{position:relative;margin-top:56px;display:grid;gap:64px}
 .timeline::before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:1px;background:linear-gradient(transparent,rgba(184,145,47,.6) 12%,rgba(184,145,47,.6) 88%,transparent);transform:translateX(-50%)}
 .event{position:relative;z-index:1;background:rgba(255,253,248,.93);border:1px solid rgba(184,145,47,.4);border-radius:26px;padding:56px 22px 30px;box-shadow:0 26px 50px -34px rgba(60,48,20,.7)}
 .event .icon{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);border:1.5px solid #d4b264;box-shadow:0 0 0 6px var(--ivory),0 0 0 7px rgba(184,145,47,.35)}
@@ -277,7 +279,7 @@ a{color:inherit}
 .gallery-note{margin-top:26px;font-style:italic;color:var(--green-soft);font-size:1.12rem}
 
 /* cierre */
-.closing{padding:90px 24px min(62vw,380px);background:linear-gradient(180deg,rgba(138,166,120,0),rgba(138,166,120,.13) 40%,rgba(184,145,47,.1))}
+.closing{padding:40px 24px calc(min(40vw,270px) + 30px);background:linear-gradient(180deg,rgba(138,166,120,0),rgba(138,166,120,.13) 40%,rgba(184,145,47,.1))}
 .closing .honor{font-family:var(--script);font-size:clamp(2.9rem,12vw,4.4rem);line-height:1.12;color:var(--green)}
 .closing .sign{font-family:var(--script);font-size:clamp(3.2rem,13vw,4.6rem);line-height:1;margin-top:34px}
 .closing .stamp{font-family:var(--caps);letter-spacing:.4em;font-size:.8rem;color:var(--gold-deep);margin-top:12px}
@@ -297,10 +299,14 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
 
 /* música y pétalos */
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.music{position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:1.5px solid #d4b264;background:rgba(253,250,243,.92);box-shadow:0 10px 24px -10px rgba(60,48,20,.6);display:none;place-items:center;cursor:pointer;color:var(--gold-deep)}
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:1.5px solid #d4b264;background:#fdfaf3;box-shadow:0 10px 24px -10px rgba(60,48,20,.6);display:none;place-items:center;cursor:pointer;color:var(--gold-deep)}
 .music.show{display:grid}
-.music svg{width:22px;height:22px;fill:currentColor}
-.music.playing svg{animation:spin 6s linear infinite}
+.music .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.music .eq i{width:3px;height:30%;border-radius:2px;background:var(--gold-deep);transition:height .3s}
+.music.playing .eq i{animation:eq 1s ease-in-out infinite}
+.music.playing .eq i:nth-child(2){animation-delay:-.4s}.music.playing .eq i:nth-child(3){animation-delay:-.7s}.music.playing .eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.music:not(.playing)::after{content:"";position:absolute;width:26px;height:1.5px;background:var(--gold-deep);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-45deg);border-radius:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* pantallas grandes */
@@ -526,9 +532,7 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
   <button class="lb-btn lb-next" id="lbNext" aria-label="Siguiente">&#8250;</button>
 </div>
 
-<button class="music" id="musicBtn" aria-label="Música">
-  <svg viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.1L9 8.4z"/></svg>
-</button>
+<button class="music" id="musicBtn" aria-label="Pausar o reanudar la música"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <audio id="music" preload="none"></audio>
 
 <script>
