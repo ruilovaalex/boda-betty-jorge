@@ -529,7 +529,7 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
 <button class="music" id="musicBtn" aria-label="Música">
   <svg viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.1L9 8.4z"/></svg>
 </button>
-<audio id="music" loop preload="none"></audio>
+<audio id="music" preload="none"></audio>
 
 <script>
 /* ===================== CONFIGURACIÓN =====================
@@ -539,7 +539,8 @@ const CONFIG = {
   mapaIglesia: "https://www.google.com/maps/place/Iglesia+San+Roque,+Av+Loja,+Cuenca/@-2.8994447,-79.0124435,17z/data=!4m6!3m5!1s0x91cd180c15412a37:0x44c5c39f83f10d1c!8m2!3d-2.8994134!4d-79.0124551!16s%2Fg%2F11b8td68d6",
   mapaSalon:   "https://maps.app.goo.gl/8CbzsYd3rN7LJe8i7",
   whatsapp: "",
-  cancion: "",    // opcional: nombre de un archivo de música, ej. "musica.mp3". Vacío = vals de caja musical   // ej. "593991234567" para mostrar el botón "Confirmar asistencia"
+  // canciones en orden; al terminar una sigue la otra. Vacío [] = vals de caja musical
+  canciones: ["musica/mariage-d-amour.m4a", "musica/canon-en-re.m4a"],   // ej. "593991234567" para mostrar el botón "Confirmar asistencia"
 };
 /* ======================================================== */
 
@@ -600,7 +601,7 @@ $("#seal").addEventListener("click", openInvite);
 $(".envelope").addEventListener("click", openInvite);
 
 /* ---- música ----
-   Si CONFIG.cancion tiene un archivo (ej. "musica.mp3"), se reproduce ese archivo.
+   Si CONFIG.canciones tiene archivos, se reproducen en orden y se repiten.
    Si no, suena un vals original de caja musical generado en el navegador (no descarga nada). */
 const Music = (() => {
   let ctx, master, playing = false, timer, nextT = 0, step = 0;
@@ -649,9 +650,15 @@ const Music = (() => {
   }
   return {
     start() {
-      if (CONFIG.cancion) {
-        audio.src = CONFIG.cancion; audio.volume = .55;
-        return audio.play().then(() => { playing = true; }).catch(() => {});
+      const list = CONFIG.canciones || [];
+      if (list.length) {
+        let n = 0;
+        audio.loop = list.length === 1;
+        audio.volume = .6;
+        audio.src = list[0];
+        audio.addEventListener("ended", () => { n = (n + 1) % list.length; audio.src = list[n]; audio.play().catch(() => {}); });
+        playing = true;                                      // play() debe llamarse dentro del toque al sello
+        return audio.play().catch(() => { playing = false; });
       }
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve();
       ctx = new AC();
@@ -663,7 +670,7 @@ const Music = (() => {
       return ctx.resume();
     },
     toggle() {
-      if (CONFIG.cancion) { if (audio.paused) { audio.play(); playing = true; } else { audio.pause(); playing = false; } return playing; }
+      if ((CONFIG.canciones || []).length) { if (audio.paused) { audio.play(); playing = true; } else { audio.pause(); playing = false; } return playing; }
       if (!ctx) return false;
       if (playing) { ctx.suspend(); playing = false; } else { ctx.resume(); playing = true; }
       return playing;
