@@ -276,6 +276,8 @@ a{color:inherit}
 .ph.tall{aspect-ratio:.72}
 .ph.land{grid-column:span 2;aspect-ratio:1.25}
 .ph.land img{object-position:50% 18%}
+.ph.full{grid-column:span 2;aspect-ratio:.78}
+.ph.full img{object-position:50% 40%}
 .gallery-note{margin-top:26px;font-style:italic;color:var(--green-soft);font-size:1.12rem}
 
 /* cierre */
@@ -316,7 +318,8 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
   .timeline{grid-template-columns:1fr 1fr;gap:30px;margin-top:64px}
   .timeline::before{display:none}
   .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:330px}
-  .ph.wide,.ph.tall,.ph.land{aspect-ratio:auto}
+  .ph.wide,.ph.tall,.ph.land,.ph.full{aspect-ratio:auto}
+  .ph.full img{object-position:50% 66%}
   .ph.wide{grid-column:span 2}
   .ph.land{grid-column:span 4;grid-row:span 2}
   .wrap.wide{max-width:900px}
@@ -493,6 +496,9 @@ footer{text-align:center;font-family:var(--caps);font-size:.62rem;letter-spacing
         <figure class="ph tall" style="--r:1.6deg" data-reveal="zoom"><img src="img/abrazo.webp" alt="Betty y Jorge abrazados" loading="lazy"></figure>
         <figure class="ph tall" style="--r:-1.4deg;--d:.12s" data-reveal="zoom"><img src="img/cuerpo.webp" alt="Betty y Jorge tomados de la mano" loading="lazy"></figure>
         <figure class="ph land" style="--r:.8deg" data-reveal="zoom"><img src="img/sonrisa.webp" alt="Betty y Jorge felices" loading="lazy"></figure>
+        <figure class="ph tall" style="--r:1.2deg" data-reveal="zoom"><img src="img/brindis.webp" alt="Betty y Jorge brindando" loading="lazy"></figure>
+        <figure class="ph tall" style="--r:-1.6deg;--d:.12s" data-reveal="zoom"><img src="img/familia.webp" alt="Betty y Jorge con su hijo" loading="lazy"></figure>
+        <figure class="ph full" style="--r:-.6deg" data-reveal="zoom"><img src="img/cascada.webp" alt="Betty y Jorge frente a una cascada" loading="lazy"></figure>
       </div>
       <p class="gallery-note" data-reveal>Toca una foto para verla en grande</p>
     </div>
